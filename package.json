@@ -1,0 +1,170 @@
+{
+  "name": "@allow2/allow2automate-xbox",
+  "shortName": "xbox",
+  "version": "1.0.0",
+  "description": "Xbox Live parental control integration for Allow2 Automate",
+  "main": "dist/index.js",
+  "module": "dist/index.es.js",
+  "jsnext:main": "dist/index.es.js",
+  "scripts": {
+    "build": "rollup -c",
+    "start": "rollup -c -w",
+    "prepublish": "npm run build",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src/",
+    "predeploy": "cd example && npm install && npm run build",
+    "deploy": "gh-pages -d example/build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Allow2/allow2automate-xbox"
+  },
+  "bugs": {
+    "url": "https://github.com/Allow2/allow2automate-xbox/issues"
+  },
+  "homepage": "https://github.com/Allow2/allow2automate-xbox#readme",
+  "keywords": [
+    "allow2automate",
+    "xbox",
+    "xbox-live",
+    "gaming",
+    "parental-controls",
+    "plugin",
+    "oauth2",
+    "presence-detection"
+  ],
+  "author": {
+    "name": "Allow2",
+    "url": "https://allow2.com"
+  },
+  "license": "Apache-2.0",
+  "allow2automate": {
+    "plugin": true,
+    "pluginId": "allow2automate-xbox",
+    "displayName": "Xbox Live Controls",
+    "category": "Gaming",
+    "permissions": [
+      "network",
+      "configuration",
+      "storage"
+    ],
+    "minAppVersion": "2.0.0",
+    "api": {
+      "actions": [
+        {
+          "id": "authenticate",
+          "name": "Authenticate Xbox Account",
+          "description": "Connect Microsoft account via OAuth2"
+        },
+        {
+          "id": "checkQuota",
+          "name": "Check Xbox Quota",
+          "description": "Check remaining gaming time quota"
+        },
+        {
+          "id": "refreshPresence",
+          "name": "Refresh Presence",
+          "description": "Force refresh Xbox presence data"
+        },
+        {
+          "id": "linkChild",
+          "name": "Link Child Account",
+          "description": "Link Allow2 child to Xbox gamertag"
+        },
+        {
+          "id": "unlinkChild",
+          "name": "Unlink Child Account",
+          "description": "Remove Xbox gamertag link from child"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "quotaExceeded",
+          "name": "Gaming Quota Exceeded",
+          "description": "Triggered when child exceeds Xbox gaming quota"
+        },
+        {
+          "id": "gameStarted",
+          "name": "Game Started",
+          "description": "Triggered when child starts playing a game"
+        },
+        {
+          "id": "gameEnded",
+          "name": "Game Ended",
+          "description": "Triggered when child stops playing"
+        },
+        {
+          "id": "sessionViolation",
+          "name": "Session Violation",
+          "description": "Triggered when gaming detected while blocked"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.13.9",
+    "node-fetch": "^3.3.0",
+    "node-cache": "^5.1.2"
+  },
+  "peerDependencies": {
+    "@material-ui/core": "^4.0.0",
+    "@material-ui/icons": "^4.0.0",
+    "react": "^16.0.0 || ^17.0.0",
+    "react-dom": "^16.0.0 || ^17.0.0"
+  },
+  "files": [
+    "dist",
+    "img"
+  ],
+  "devDependencies": {
+    "@babel/core": "^7.13.8",
+    "@babel/plugin-external-helpers": "^7.12.13",
+    "@babel/plugin-proposal-class-properties": "^7.0.0",
+    "@babel/plugin-proposal-decorators": "^7.0.0",
+    "@babel/plugin-proposal-do-expressions": "^7.0.0",
+    "@babel/plugin-proposal-export-default-from": "^7.0.0",
+    "@babel/plugin-proposal-export-namespace-from": "^7.0.0",
+    "@babel/plugin-proposal-function-bind": "^7.0.0",
+    "@babel/plugin-proposal-function-sent": "^7.0.0",
+    "@babel/plugin-proposal-json-strings": "^7.0.0",
+    "@babel/plugin-proposal-logical-assignment-operators": "^7.0.0",
+    "@babel/plugin-proposal-nullish-coalescing-operator": "^7.0.0",
+    "@babel/plugin-proposal-numeric-separator": "^7.0.0",
+    "@babel/plugin-proposal-optional-chaining": "^7.0.0",
+    "@babel/plugin-proposal-pipeline-operator": "^7.0.0",
+    "@babel/plugin-proposal-throw-expressions": "^7.0.0",
+    "@babel/plugin-syntax-dynamic-import": "^7.0.0",
+    "@babel/plugin-syntax-import-meta": "^7.0.0",
+    "@babel/plugin-transform-runtime": "^7.13.9",
+    "@babel/preset-env": "^7.13.9",
+    "@babel/preset-react": "^7.12.13",
+    "@rollup/plugin-babel": "^5.3.0",
+    "@rollup/plugin-commonjs": "^17.1.0",
+    "@rollup/plugin-node-resolve": "^11.2.0",
+    "rollup": "^2.40.0",
+    "rollup-plugin-peer-deps-external": "^2.2.4",
+    "rollup-plugin-postcss": "^4.0.0",
+    "jest": "^27.0.0",
+    "eslint": "^7.21.0",
+    "@testing-library/react": "^12.0.0",
+    "@testing-library/jest-dom": "^5.16.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "collectCoverageFrom": [
+      "src/**/*.{js,jsx}",
+      "!src/**/*.test.{js,jsx}",
+      "!src/index.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 80,
+        "functions": 80,
+        "lines": 80,
+        "statements": 80
+      }
+    }
+  }
+}

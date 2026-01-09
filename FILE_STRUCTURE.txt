@@ -1,0 +1,90 @@
+Allow2 Xbox Plugin - Complete File Structure
+=============================================
+Generated: 2026-01-09
+
+/mnt/ai/automate/plugins/allow2automate-xbox/
+│
+├── Configuration & Build Files
+│   ├── package.json                     # Plugin manifest, dependencies, scripts
+│   ├── rollup.config.js                 # Rollup bundler configuration
+│   ├── .babelrc                         # Babel transpilation settings
+│   ├── .eslintrc.js                     # ESLint code quality rules
+│   ├── .gitignore                       # Git ignore patterns
+│   └── LICENSE                          # Apache 2.0 license
+│
+├── Documentation
+│   ├── README.md                        # User guide, installation, API
+│   ├── ARCHITECTURE.md                  # Technical architecture (31KB)
+│   ├── PLUGIN_ARCHITECTURE_SUMMARY.md   # Architecture summary
+│   ├── FILE_STRUCTURE.txt               # This file
+│   ├── RESEARCH_AUTHENTICATION.md       # OAuth2 research
+│   ├── RESEARCH_PRESENCE_DETECTION.md   # Presence API research
+│   └── RESEARCH_ACCOUNT_LINKING.md      # Child linking research
+│
+├── Source Code (src/)
+│   ├── index.js                         # Main plugin entry point
+│   │
+│   ├── services/                        # Business Logic Layer
+│   │   ├── XboxAuthManager.js           # OAuth2 flow, token management
+│   │   ├── XboxMonitorCoordinator.js    # Presence polling (15s interval)
+│   │   ├── ChildLinkManager.js          # Child-to-gamertag mapping
+│   │   └── XboxAPI.js                   # Xbox Live API wrapper
+│   │
+│   ├── components/                      # React UI Components
+│   │   ├── TabContent.jsx               # Main plugin settings tab
+│   │   ├── XboxStatus.jsx               # Real-time gaming status
+│   │   ├── ChildLinkingWizard.jsx       # Child account linking UI
+│   │   ├── ActivityLog.jsx              # Gaming activity history
+│   │   └── QuotaDisplay.jsx             # Time remaining display
+│   │
+│   ├── utils/                           # Utility Functions
+│   │   ├── tokenStorage.js              # Electron safeStorage wrapper
+│   │   ├── privacy.js                   # XUID privacy (XR-013 compliant)
+│   │   ├── rateLimiter.js               # API rate limiting (10/15s)
+│   │   └── cacheManager.js              # NodeCache TTL wrapper
+│   │
+│   └── constants/                       # Constants
+│       ├── xboxEndpoints.js             # Xbox Live API URLs
+│       └── errorCodes.js                # Xbox error code mappings
+│
+├── Tests (__tests__/)
+│   ├── unit/                            # Unit tests (80% coverage)
+│   │   ├── XboxAuthManager.test.js
+│   │   ├── XboxMonitorCoordinator.test.js
+│   │   ├── ChildLinkManager.test.js
+│   │   └── XboxAPI.test.js
+│   │
+│   └── integration/                     # Integration tests
+│       ├── authentication-flow.test.js
+│       ├── child-linking.test.js
+│       └── presence-detection.test.js
+│
+├── Assets (img/)
+│   ├── icon.png                         # Plugin icon (256x256)
+│   └── logo.svg                         # Xbox logo
+│
+└── Build Output (dist/) [Generated]
+    ├── index.js                         # CommonJS bundle
+    └── index.es.js                      # ES module bundle
+
+Total Files: 35+
+Lines of Code: ~3,000 (estimated)
+Documentation: 31KB+ architecture docs
+
+Key Dependencies:
+- @babel/runtime: Runtime helpers
+- node-fetch: HTTP client
+- node-cache: In-memory caching
+
+Peer Dependencies (from main app):
+- React 16/17
+- Material-UI 4.x
+
+Build Commands:
+$ npm install       # Install dependencies
+$ npm run build     # Production build
+$ npm start         # Watch mode
+$ npm test          # Run tests
+$ npm run lint      # Lint code
+
+Status: ✅ READY FOR IMPLEMENTATION (Phase 1)
