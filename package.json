@@ -10,6 +10,8 @@
     "build": "rollup -c",
     "start": "rollup -c -w",
     "prepublish": "npm run build",
+    "postinstall": "npm run remove-peer-deps || true",
+    "remove-peer-deps": "rm -rf node_modules/react node_modules/react-dom node_modules/@material-ui node_modules/react-is node_modules/react-transition-group node_modules/hoist-non-react-statics || true",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
@@ -105,8 +107,8 @@
   },
   "dependencies": {
     "@babel/runtime": "^7.13.9",
-    "node-fetch": "^3.3.0",
-    "node-cache": "^5.1.2"
+    "node-cache": "^5.1.2",
+    "node-fetch": "^2.7.0"
   },
   "peerDependencies": {
     "@material-ui/core": "^4.0.0",
@@ -143,13 +145,13 @@
     "@rollup/plugin-babel": "^5.3.0",
     "@rollup/plugin-commonjs": "^17.1.0",
     "@rollup/plugin-node-resolve": "^11.2.0",
+    "@testing-library/jest-dom": "^5.16.0",
+    "@testing-library/react": "^12.0.0",
+    "eslint": "^7.21.0",
+    "jest": "^27.0.0",
     "rollup": "^2.40.0",
     "rollup-plugin-peer-deps-external": "^2.2.4",
-    "rollup-plugin-postcss": "^4.0.0",
-    "jest": "^27.0.0",
-    "eslint": "^7.21.0",
-    "@testing-library/react": "^12.0.0",
-    "@testing-library/jest-dom": "^5.16.0"
+    "rollup-plugin-postcss": "^4.0.0"
   },
   "jest": {
     "testEnvironment": "jsdom",

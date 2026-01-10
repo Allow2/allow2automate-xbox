@@ -38,5 +38,5 @@ export default {
         }),
         commonjs()
     ],
-    external: ['fs', 'path', 'os', 'electron', 'node-fetch', 'node-cache']
+    external: ['fs', 'path', 'os', 'http', 'url', 'events', 'electron', 'node-fetch', 'node-cache']
 };

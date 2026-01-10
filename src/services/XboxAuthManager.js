@@ -16,6 +16,7 @@
 import { EventEmitter } from 'events';
 import fetch from 'node-fetch';
 import { TokenStorage } from '../utils/tokenStorage.js';
+import OAuthCallbackServer from '../utils/oauthCallbackServer.js';
 
 class XboxAuthManager extends EventEmitter {
   constructor(config = {}) {
@@ -23,7 +24,14 @@ class XboxAuthManager extends EventEmitter {
 
     this.clientId = process.env.MICROSOFT_CLIENT_ID || config.clientId;
     this.clientSecret = process.env.MICROSOFT_CLIENT_SECRET || config.clientSecret;
-    this.redirectUri = process.env.XBOX_OAUTH_REDIRECT_URI || 'http://localhost:8080/oauth/callback';
+
+    // OAuth callback server with dynamic port allocation
+    this.callbackServer = new OAuthCallbackServer({
+      basePort: config.oauthPort || 8080,
+      maxPortAttempts: 100
+    });
+
+    this.redirectUri = null; // Will be set after server starts
 
     // State storage
     this.state = {
@@ -41,27 +49,56 @@ class XboxAuthManager extends EventEmitter {
   }
 
   /**
+   * Initialize OAuth callback server
+   * @returns {Promise<void>}
+   */
+  async initialize() {
+    if (!this.redirectUri) {
+      const port = await this.callbackServer.start();
+      this.redirectUri = this.callbackServer.getRedirectUri();
+      console.log(`[Xbox Auth] OAuth callback server started on port ${port}`);
+      console.log(`[Xbox Auth] Redirect URI: ${this.redirectUri}`);
+    }
+  }
+
+  /**
    * Build OAuth2 authorization URL
+   * @param {string} state - CSRF protection state parameter
    * @returns {string} Authorization URL
    */
-  buildAuthUrl() {
+  buildAuthUrl(state = 'default') {
+    if (!this.redirectUri) {
+      throw new Error('Auth manager not initialized - call initialize() first');
+    }
+
     const params = new URLSearchParams({
       client_id: this.clientId,
       response_type: 'code',
       redirect_uri: this.redirectUri,
-      scope: 'Xboxlive.signin Xboxlive.offline_access'
+      scope: 'Xboxlive.signin Xboxlive.offline_access',
+      state: state
     });
     return `https://login.live.com/oauth20_authorize.srf?${params}`;
   }
 
   /**
    * Main authentication flow
-   * @param {string} code - OAuth authorization code
+   * @param {string} code - OAuth authorization code (optional - will wait for callback if not provided)
+   * @param {string} state - OAuth state for CSRF protection
    * @returns {Promise<Object>} Authentication result
    */
-  async authenticate(code) {
+  async authenticate(code = null, state = 'default') {
     try {
       console.log('[Xbox Auth] Starting authentication flow...');
+
+      // Ensure server is initialized
+      await this.initialize();
+
+      // If no code provided, wait for OAuth callback
+      if (!code) {
+        console.log('[Xbox Auth] Waiting for OAuth callback...');
+        code = await this.callbackServer.waitForCallback(state);
+      }
 
       // Stage 1: Exchange OAuth code for tokens
       const oauthTokens = await this.exchangeCode(code);
@@ -414,6 +451,25 @@ class XboxAuthManager extends EventEmitter {
    */
   getState() {
     return this.state;
+  }
+
+  /**
+   * Cleanup - stop OAuth server and timers
+   * @returns {Promise<void>}
+   */
+  async cleanup() {
+    console.log('[Xbox Auth] Cleaning up...');
+
+    // Stop refresh timer
+    if (this.refreshTimer) {
+      clearInterval(this.refreshTimer);
+      this.refreshTimer = null;
+    }
+
+    // Stop OAuth callback server
+    if (this.callbackServer) {
+      await this.callbackServer.stop();
+    }
   }
 }
 

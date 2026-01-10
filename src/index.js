@@ -20,10 +20,10 @@ import TabContent from './components/TabContent';
 import XboxStatus from './components/XboxStatus';
 
 // Import Xbox services
-const XboxAuthManager = require('./services/XboxAuthManager');
-const XboxMonitorCoordinator = require('./services/XboxMonitorCoordinator');
-const ChildLinkManager = require('./services/ChildLinkManager');
-const XboxAPI = require('./services/XboxAPI');
+import XboxAuthManager from './services/XboxAuthManager';
+import XboxMonitorCoordinator from './services/XboxMonitorCoordinator';
+import ChildLinkManager from './services/ChildLinkManager';
+import XboxAPI from './services/XboxAPI';
 
 /**
  * Xbox Plugin Factory
