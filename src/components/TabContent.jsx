@@ -17,12 +17,12 @@ import DeleteIcon from '@material-ui/icons/Delete';
 import AddIcon from '@material-ui/icons/Add';
 import RefreshIcon from '@material-ui/icons/Refresh';
 
-const { ipcRenderer } = window.require('electron');
-
 /**
  * Xbox Plugin Main Settings Tab
  */
 export default function TabContent() {
+  const { ipcRenderer } = window.require('electron');
+
   const [authenticated, setAuthenticated] = useState(false);
   const [loading, setLoading] = useState(false);
   const [children, setChildren] = useState({});

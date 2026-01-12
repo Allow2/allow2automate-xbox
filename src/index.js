@@ -670,5 +670,6 @@ function plugin(context) {
 module.exports = {
     plugin,
     TabContent,
-    XboxStatus
+    XboxStatus,
+    requiresMainProcess: true  // Xbox needs main process for IPC handlers and OAuth
 };

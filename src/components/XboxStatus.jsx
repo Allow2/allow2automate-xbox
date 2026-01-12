@@ -8,12 +8,12 @@ import {
 } from '@material-ui/core';
 import SportsEsportsIcon from '@material-ui/icons/SportsEsports';
 
-const { ipcRenderer } = window.require('electron');
-
 /**
  * Xbox Real-time Status Display Component
  */
 export default function XboxStatus() {
+  const { ipcRenderer } = window.require('electron');
+
   const [status, setStatus] = useState(null);
 
   useEffect(() => {

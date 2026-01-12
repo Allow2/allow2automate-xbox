@@ -47,6 +47,7 @@
     "pluginId": "allow2automate-xbox",
     "displayName": "Xbox Live Controls",
     "category": "Gaming",
+    "requiresMainProcess": true,
     "permissions": [
       "network",
       "configuration",

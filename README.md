@@ -68,6 +68,69 @@ npm run lint
 
 ## Architecture
 
+### Main Process Execution
+
+This plugin requires **main process execution** for OAuth authentication and IPC handlers. The plugin declares this requirement via:
+
+```javascript
+module.exports = {
+    plugin,
+    TabContent,
+    XboxStatus,
+    requiresMainProcess: true  // OAuth and IPC handlers need main process
+};
+```
+
+When loaded in the main process, the plugin:
+1. Registers IPC handlers for authentication flow
+2. Manages OAuth2 token lifecycle and secure storage
+3. Coordinates presence polling and quota enforcement
+4. Communicates with renderer via IPC for UI updates
+
+### Plugin Context API
+
+The main process receives:
+
+```javascript
+function plugin(context) {
+    context.isMain              // true in main process
+    context.ipcMain             // Electron ipcMain for registering handlers
+    context.configurationUpdate(state)  // Persist encrypted tokens and config
+    context.statusUpdate(status)        // Update authentication status
+    context.allow2              // Allow2 integration for quota management
+    context.logActivity(data)   // Log gaming activity
+}
+```
+
+### IPC Communication Pattern
+
+**Renderer → Main Process:**
+```javascript
+// components/TabContent.jsx
+const handleAuth = async () => {
+    const result = await ipcRenderer.invoke('xbox:authenticate');
+    if (result.success) {
+        // Update UI
+    }
+};
+```
+
+**Main Process → Renderer:**
+```javascript
+// src/index.js (main process)
+context.sendToRenderer('xbox:presenceUpdate', {
+    gamertag: 'Player123',
+    playing: true,
+    game: 'Halo Infinite'
+});
+```
+
+**IMPORTANT**: All `window.require('electron')` calls must be inside component functions, not at module level, to prevent main process loading errors.
+
+For detailed main process documentation, see:
+- [Main Process Plugin Guide](/plugins/MAIN_PROCESS_PLUGINS.md)
+- [Template Documentation](/plugins/allow2automate-plugin/docs/MAIN_PROCESS.md)
+
 ### Directory Structure
 
 ```
