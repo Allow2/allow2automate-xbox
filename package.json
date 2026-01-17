@@ -3,6 +3,7 @@
   "shortName": "xbox",
   "version": "1.0.0",
   "description": "Xbox Live parental control integration for Allow2 Automate",
+  "allow2Token": "bJ14Lbv5T3LyvTze",
   "main": "dist/index.js",
   "module": "dist/index.es.js",
   "jsnext:main": "dist/index.es.js",
@@ -60,26 +61,31 @@
           "id": "authenticate",
           "name": "Authenticate Xbox Account",
           "description": "Connect Microsoft account via OAuth2"
+  "allow2Token": "bJ14Lbv5T3LyvTze",
         },
         {
           "id": "checkQuota",
           "name": "Check Xbox Quota",
           "description": "Check remaining gaming time quota"
+  "allow2Token": "bJ14Lbv5T3LyvTze",
         },
         {
           "id": "refreshPresence",
           "name": "Refresh Presence",
           "description": "Force refresh Xbox presence data"
+  "allow2Token": "bJ14Lbv5T3LyvTze",
         },
         {
           "id": "linkChild",
           "name": "Link Child Account",
           "description": "Link Allow2 child to Xbox gamertag"
+  "allow2Token": "bJ14Lbv5T3LyvTze",
         },
         {
           "id": "unlinkChild",
           "name": "Unlink Child Account",
           "description": "Remove Xbox gamertag link from child"
+  "allow2Token": "bJ14Lbv5T3LyvTze",
         }
       ],
       "triggers": [
@@ -87,21 +93,25 @@
           "id": "quotaExceeded",
           "name": "Gaming Quota Exceeded",
           "description": "Triggered when child exceeds Xbox gaming quota"
+  "allow2Token": "bJ14Lbv5T3LyvTze",
         },
         {
           "id": "gameStarted",
           "name": "Game Started",
           "description": "Triggered when child starts playing a game"
+  "allow2Token": "bJ14Lbv5T3LyvTze",
         },
         {
           "id": "gameEnded",
           "name": "Game Ended",
           "description": "Triggered when child stops playing"
+  "allow2Token": "bJ14Lbv5T3LyvTze",
         },
         {
           "id": "sessionViolation",
           "name": "Session Violation",
           "description": "Triggered when gaming detected while blocked"
+  "allow2Token": "bJ14Lbv5T3LyvTze",
         }
       ]
     }
